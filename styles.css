@@ -1,0 +1,133 @@
+/* Custom Premium Styling for Naver Home Board Guide */
+
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+:root {
+    --emerald-glow: rgba(16, 185, 129, 0.15);
+    --teal-glow: rgba(20, 184, 166, 0.15);
+    --indigo-glow: rgba(99, 102, 241, 0.15);
+    --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.01);
+    --premium-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    scroll-behavior: smooth;
+}
+
+.maru-buri-mock {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 19px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* Card hover animation with 3D scale and glow */
+.formula-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.formula-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--emerald-glow), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.formula-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--premium-shadow);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.formula-card:hover::before {
+    opacity: 1;
+}
+
+/* Active tab style enhancement */
+.tab-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom styled inputs for range sliders */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #e2e8f0;
+    border-radius: 9999px;
+    height: 6px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #4f46e5;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.4);
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #4338ca;
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+    transform: scale(0.95);
+}
+
+/* Phone Simulator Glassmorphism and Custom Scrollbar */
+#phone-content-window {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(16, 185, 129, 0.3) transparent;
+}
+
+#phone-content-window::-webkit-scrollbar {
+    width: 4px;
+}
+
+#phone-content-window::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#phone-content-window::-webkit-scrollbar-thumb {
+    background-color: rgba(16, 185, 129, 0.3);
+    border-radius: 10px;
+}
+
+/* Custom fade animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-content:not(.hidden) {
+    animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glassmorphism check boxes */
+#checkbox-group label {
+    transition: all 0.2s ease;
+}
+
+#checkbox-group label:has(input:checked) {
+    background-color: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.4);
+}
